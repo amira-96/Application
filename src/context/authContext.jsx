@@ -1,0 +1,13 @@
+import React, { createContext, useState } from 'react'
+export const authContext=createContext()
+   
+     export default function AuthContextProveder({children}) {
+       const [isLoggedIn,setIsLoggedIn]=useState(localStorage.getItem("token")!=null)
+     return <authContext.Provider value={{isLoggedIn,setIsLoggedIn}}>
+       {children}
+     </authContext.Provider>
+   
+   
+   
+   
+   }
